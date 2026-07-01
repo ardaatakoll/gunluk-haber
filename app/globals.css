@@ -1,0 +1,259 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,500&family=Public+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --font-display: "Newsreader", "Times New Roman", serif;
+  --font-ui: "Public Sans", -apple-system, sans-serif;
+  --radius: 14px;
+}
+
+/* ---- Varsayılan: "Gazete" teması (aydınlık, klasik) ---- */
+[data-theme="gazete"] {
+  --bg: #efeae0;
+  --surface: #ffffff;
+  --text: #1a1a18;
+  --text-muted: #6b665c;
+  --accent: #b5121b; /* bayrak kırmızısı, ince vurgu */
+  --accent-text: #ffffff;
+  --line: #d8d1c2;
+  --chip-bg: #e4ddca;
+}
+
+/* ---- Beşiktaş: siyah - beyaz ---- */
+[data-theme="bjk"] {
+  --bg: #0a0a0b;
+  --surface: #18181a;
+  --text: #f5f5f3;
+  --text-muted: #a3a29d;
+  --accent: #ffffff;
+  --accent-text: #0a0a0b;
+  --line: #2e2e30;
+  --chip-bg: #232325;
+}
+
+/* ---- Fenerbahçe: lacivert - sarı ---- */
+[data-theme="fb"] {
+  --bg: #0a1c42;
+  --surface: #10285e;
+  --text: #f5f2e4;
+  --text-muted: #b9c2dd;
+  --accent: #ffd400;
+  --accent-text: #10285e;
+  --line: #24397a;
+  --chip-bg: #16326f;
+}
+
+/* ---- Galatasaray: sarı - kırmızı ---- */
+[data-theme="gs"] {
+  --bg: #1c0507;
+  --surface: #2b0c0f;
+  --text: #f7ede0;
+  --text-muted: #d3ab9f;
+  --accent: #fdb912;
+  --accent-text: #2b0c0f;
+  --line: #4a161a;
+  --chip-bg: #3a1013;
+}
+
+/* ---- Trabzonspor: bordo - mavi ---- */
+[data-theme="ts"] {
+  --bg: #0b1b2b;
+  --surface: #13283d;
+  --text: #f2ede1;
+  --text-muted: #a9bdd0;
+  --accent: #7a1128;
+  --accent-text: #f2ede1;
+  --line: #223f5a;
+  --chip-bg: #1a3350;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+a { color: inherit; }
+
+.app-shell {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Başlık ---- */
+.masthead {
+  padding: 20px 18px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.masthead-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.masthead-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* ---- Tema seçici ---- */
+.theme-switcher {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 18px 4px;
+}
+
+.theme-pill {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-pill[data-active="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+/* ---- Sekmeler ---- */
+.tab-bar {
+  display: flex;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.tab-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab-btn[data-active="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* ---- İçerik ---- */
+.feed {
+  padding: 14px 16px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feed-updated {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 2px 2px 4px;
+}
+
+.news-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.news-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: var(--chip-bg);
+}
+
+.news-card-body {
+  padding: 14px 16px 16px;
+}
+
+.news-card-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.news-card-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.28;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.news-card-summary {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.news-card-source {
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.8;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.news-card-source a {
+  text-decoration: none;
+  border-bottom: 1px dotted var(--text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
