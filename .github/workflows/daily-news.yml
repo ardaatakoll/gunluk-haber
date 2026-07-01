@@ -1,0 +1,36 @@
+name: Günlük Haber Güncelleme
+
+on:
+  schedule:
+    # 06:00 UTC = 09:00 Türkiye saati (TR yaz/kış saati uygulamıyor, sabit UTC+3)
+    - cron: "0 6 * * *"
+  workflow_dispatch: {} # İstersen Actions sekmesinden elle de tetikleyebilirsin
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Bağımlılıkları kur
+        run: npm install --no-save fast-xml-parser
+
+      - name: Haberleri çek
+        run: node scripts/fetch-news.mjs
+
+      - name: Değişikliği commitle ve pushla
+        run: |
+          git config user.name "gunluk-haber-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/news.json
+          git diff --cached --quiet && echo "Değişiklik yok" || git commit -m "chore: günlük haber güncellemesi $(date -u +%Y-%m-%d)"
+          git push
